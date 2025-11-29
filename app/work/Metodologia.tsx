@@ -8,7 +8,7 @@ export default function Metodologia() {
                 </h2>           
             </div>
 
-            <div className="w-full px-8 text-center max-w-6xl mx-auto">
+            <div className="w-full px-8 text-left max-w-6xl mx-auto">
                 <p className="text-base md:text-lg font-poppins text-[#01121A]/90 leading-relaxed mb-5">
                     Para comprender un volumen de información tan amplio y heterogéneo como el que circula 
                     hoy en la esfera pública, el proyecto recurre a las Humanidades Digitales, un campo que 
@@ -109,7 +109,7 @@ export default function Metodologia() {
                 </h2>           
             </div>
 
-            <div className="w-full px-8 text-center max-w-6xl mx-auto">
+            <div className="w-full px-8 text-left max-w-6xl mx-auto">
                 <p className="text-base md:text-lg font-poppins text-[#01121A]/90 leading-relaxed mb-5">
                     El proyecto trabaja actualmente con un corpus construido a partir de columnas de opinión 
                     publicadas en El Espectador, Semana y El Tiempo, tres de los medios más influyentes en 

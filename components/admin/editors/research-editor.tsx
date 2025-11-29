@@ -4,7 +4,9 @@ import { useState } from "react"
 import { getSection, saveSection } from "@/lib/data-store"
 
 export default function ResearchAddForm() {
-  const existing = getSection("fullResearch")
+  const existingSection = getSection("research")
+const existing = existingSection.items || []
+
 
   const [researcher, setResearcher] = useState({
     name: "",
@@ -43,6 +45,7 @@ export default function ResearchAddForm() {
   function save() {
     // map local state to the expected ContentData shape: { person, project }
     const block = {
+       dynamic: true,
       person: {
         name: researcher.name,
         role: researcher.role,
@@ -59,8 +62,11 @@ export default function ResearchAddForm() {
     }
 
     // existing may contain older shaped items; cast to any so the merged array can be saved
-    const updated = [...(existing as any), block]
-    saveSection("fullResearch", updated)
+    const existingFull = getSection("fullResearch") || []
+  const updated = [...(existingFull as any), block]
+
+  saveSection("fullResearch", updated)
+
 
     setResearcher({
       name: "",

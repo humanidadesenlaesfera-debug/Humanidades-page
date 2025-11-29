@@ -1,17 +1,21 @@
 "use client"
-import { useState } from "react";
 import { useAdmin } from "@/context/AdminContext";
-
+import { useEffect, useState } from "react";
 import EditToggle from "@/components/admin/admin-toggle"
 import ResearchAddForm from "@/components/admin/editors/research-editor"
-import { addToSection } from "@/lib/data-store"
+import { deleteFromList } from "@/lib/data-store";
+import { loadData } from "@/lib/data-store"
 
 export default function ResearchSection() {
-  const { isAdmin } = useAdmin();
-  const [title, setTitle] = useState("");
-const [description, setDescription] = useState("");
-const [date, setDate] = useState("");
-const [link, setLink] = useState("");
+   // 🔽 CARGAR CONTENIDO QUE AGREGA EL ADMIN
+   const { isAdmin } = useAdmin();
+  const [dynamicItems, setDynamicItems] = useState<any[]>([])
+
+  // 🔥 Cargar localStorage SOLO en el cliente
+  useEffect(() => {
+    const data = loadData()
+    setDynamicItems(data.fullResearch || [])
+  }, [])
 
   return (
     <main className="min-h-screen w-full bg-[#f7f4ef] font-body">
@@ -226,6 +230,83 @@ El desarrollo metodológico combinará herramientas de las humanidades digitales
         </div>
 
       </section>
+{/* ⭐⭐ CONTENIDO DINÁMICO ABAJO ⭐⭐ */}
+<section className="max-w-6xl mx-auto py-8 px-6 space-y-8">
+
+  
+  {dynamicItems.map((item, index) => (
+    <div key={index} className="grid grid-cols-1 md:grid-cols-2 gap-16">
+
+      {/* 🟧 IZQUIERDA: TARJETA DEL INVESTIGADOR */}
+      <div className="bg-white shadow-xl rounded-2xl p-8 border border-[#aa5806]/40">
+        <h2 className="text-3xl font-title text-[#01121A] text-center font-bold">
+          {item.person.name}
+        </h2>
+
+        <p className="text-center text-[#01252c]/70 mt-2 font-medium">
+          {item.person.role}
+        </p>
+
+        <div className="w-full h-[2px] bg-[#aa5806] my-6 opacity-60"></div>
+
+        <p className="text-left font-body text-[#01121A]/90 leading-relaxed whitespace-pre-line">
+          {item.person.bio}
+        </p>
+
+        {item.person.image && (
+          <img
+            src={item.person.image}
+            alt="Foto investigador"
+            className="mt-4 rounded-xl w-full object-cover shadow-md"
+          />
+        )}
+      </div>
+
+      {/* 🟧 DERECHA: INFORMACIÓN DEL PROYECTO */}
+      <div className="text-left">
+        <h3 className="text-3xl font-title text-[#01252c] mb-6">
+          {item.project.title}
+        </h3>
+
+        <p className="text-lg text-[#01121A]/90 leading-relaxed mb-6 whitespace-pre-line">
+          {item.project.description}
+        </p>
+
+        {item.project.date && (
+          <p className="text-lg text-[#01121A]/90 leading-relaxed mb-6 whitespace-pre-line">
+            {item.project.date}
+          </p>
+        )}
+
+        {item.project.gallery?.length > 0 && (
+          <>
+            <span className="font-semibold mb-2 block font-title">Artículos & Ponencias</span>
+
+            <ul className="list-disc list-inside text-lg text-[#01121A]/90 leading-relaxed mb-6">
+              {item.project.gallery.map((entry: string, i: number) => (
+                <li key={i}>{entry}</li>
+              ))}
+            </ul>
+
+            <button
+  onClick={() => {
+    deleteFromList("fullResearch", index);
+    window.location.reload(); // refrescar la página para ver el cambio
+  }}
+  className="mt-4 px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700"
+>
+  Eliminar Investigación
+</button>
+
+          </>
+        )}
+      </div>
+
+    </div>
+  ))}
+
+</section>
+
 
      
 

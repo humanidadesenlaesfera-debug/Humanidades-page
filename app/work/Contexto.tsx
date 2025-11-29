@@ -39,7 +39,7 @@ export default function Contexto() {
 
 
     <div className="w-full py-12">
-        <div className="max-w-3xl mx-auto px-6">
+        <div className="max-w-3xl mx-auto px-6 text-left">
 
           <p className="text-base md:text-lg font-body text-[#01121A]/90 leading-relaxed mb-4">
             La pertinencia de esta iniciativa radica en que las plataformas digitales han transformado 
@@ -65,7 +65,7 @@ export default function Contexto() {
             </p>
         </div>
 
-            <div className="w-full py-20 px-8 text-center max-w-6xl mx-auto">
+            <div className="w-full py-20 px-8 text-left max-w-6xl mx-auto">
             <p className="text-base md:text-lg font-poppins text-[#01121A]/90 leading-relaxed mb-5">
                 Este proyecto nace de la necesidad de comprender cómo los discursos literarios, 
                 científicos y tecnológicos influyen hoy en la manera en que una sociedad define 

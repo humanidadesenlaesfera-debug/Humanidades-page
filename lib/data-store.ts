@@ -59,14 +59,6 @@ extraAboutUsBlocks: {
   }[]
 }
 
-extraParticipation: {
-  events: {
-    id: string
-    title: string
-    date?: string
-    description: string
-  }[]
-}
 
 extraCiencia: {
   items: {
@@ -122,9 +114,9 @@ export interface ResearchItem {
   description: string
   date: string
   link?: string
+  dynamic?: boolean
 }
 export interface TeamParticipation {
-  id: string
   title: string
   date: string
   description: string
@@ -185,7 +177,7 @@ const DEFAULT_DATA: ContentData = {
    events: [
    
     {
-      id: "event-1",
+    
     title: "Seminario Internacional de Narrativas",
     date: "noviembre 2025",
     description:
@@ -193,7 +185,7 @@ const DEFAULT_DATA: ContentData = {
   },
 
     {
-      id: "event-2",
+    
     title: "Maratón HD",
     date: "septiembre 2025",
     description:
@@ -201,7 +193,7 @@ const DEFAULT_DATA: ContentData = {
   },
 
     {
-      id: "event-3",
+    
     title: "Global Classroom King’s College & EAFIT",
     date: "",
     description:
@@ -211,7 +203,6 @@ const DEFAULT_DATA: ContentData = {
   },
 fullResearch: [],
 extraAboutUsBlocks: { blocks: [] },
-extraParticipation: { events: [] },
 extraCiencia: { items: [] },
 extraLiteratura: { items: [] },
 extraEsferaPublica: { items: [] },
@@ -278,6 +269,26 @@ export function addToSection<K extends keyof ContentData>(
 
   return data;
 }
+
+// 🗑 ELIMINAR ELEMENTO DE UNA LISTA (fullResearch, extraCiencia, etc.)
+export function deleteFromList<K extends keyof ContentData>(
+  section: K,
+  index: number
+): ContentData {
+  const data = loadData();
+
+  const target = data[section];
+
+  if (!Array.isArray(target)) {
+    throw new Error(`La sección ${String(section)} no es una lista, no se puede eliminar.`);
+  }
+
+  target.splice(index, 1);
+  saveData(data);
+
+  return data;
+}
+
 
 
 
