@@ -1,6 +1,6 @@
 "use client"
 
-import { InicioSection } from "@/app/home/inicio-section"
+import  InicioSection  from "@/app/home/inicio-section"
 
 export default function Home() {
   return (

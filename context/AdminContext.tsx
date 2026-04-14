@@ -1,20 +1,27 @@
+// /context/AdminContext.tsx
 "use client"
+import React, { createContext, useContext, useState, useEffect, ReactNode } from "react"
 
-import { createContext, useContext, useState } from "react"
+const SECRET = "admin123" // cámbiala en producción
 
-interface AdminContextProps {
+type AdminContextShape = {
   isAdmin: boolean
-  login: (password: string) => boolean
+  login: (pw: string) => boolean
   logout: () => void
 }
 
-const AdminContext = createContext<AdminContextProps | null>(null)
+const AdminContext = createContext<AdminContextShape | undefined>(undefined)
 
-export function AdminProvider({ children }: { children: React.ReactNode }) {
+export function AdminProvider({ children }: { children: ReactNode }) {
   const [isAdmin, setIsAdmin] = useState(false)
+  useEffect(() => {
+    const v = sessionStorage.getItem("isAdmin")
+    setIsAdmin(v === "true")
+  }, [])
 
-  function login(password: string) {
-    if (password === "admin123") {  // ← AQUÍ VA TU CONTRASEÑA
+  function login(pw: string) {
+    if (pw === SECRET) {
+      sessionStorage.setItem("isAdmin", "true")
       setIsAdmin(true)
       return true
     }
@@ -22,18 +29,15 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   }
 
   function logout() {
+    sessionStorage.removeItem("isAdmin")
     setIsAdmin(false)
   }
 
-  return (
-    <AdminContext.Provider value={{ isAdmin, login, logout }}>
-      {children}
-    </AdminContext.Provider>
-  )
+  return <AdminContext.Provider value={{ isAdmin, login, logout }}>{children}</AdminContext.Provider>
 }
 
 export function useAdmin() {
   const ctx = useContext(AdminContext)
-  if (!ctx) throw new Error("useAdmin must be used inside AdminProvider")
+  if (!ctx) throw new Error("useAdmin must be inside AdminProvider")
   return ctx
 }
